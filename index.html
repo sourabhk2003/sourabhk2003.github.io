@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sourabh Kushwah’s portfolio. Explore projects in computer vision, sensor data, and Python, plus training in data analytics and machine learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sourabh Kushwah | Data Analytics & Applied AI">
+  <meta property="og:description" content="Projects in computer vision, sensor data, and Python.">
+  <meta property="og:url" content="https://sourabhkushwah.me/">
+  <link rel="canonical" href="https://sourabhkushwah.me/">
+  <title>Sourabh Kushwah | Data Analytics &amp; Applied AI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f6ef;
+      --ink: #232b25;
+      --muted: #515d53;
+      --accent: #205a43;
+      --line: #c8cfc2;
+      --tint: #e5eee3;
+      --mono: ui-monospace, "Cascadia Mono", "Courier New", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .24em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+    :where(h1, h2, h3, p, ul, dl, dd) { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+    .skip { position: absolute; inset: .75rem auto auto .75rem; transform: translateY(-150%); background: var(--paper); padding: .5rem 1rem; }
+    .skip:focus { transform: none; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .header-row, nav ul, .actions, .footer-row { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.5rem; }
+    .header-row, .footer-row { justify-content: space-between; padding-block: 1.15rem; }
+    .signature { color: var(--ink); font-weight: 750; text-decoration: none; }
+    nav a { color: var(--ink); font-size: .9rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, .43fr); gap: 2.5rem; align-items: end; padding-block: clamp(3.5rem, 9vw, 7rem); }
+    .kicker, .project-type, dt { color: var(--accent); font: 700 .78rem/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
+    h1 { margin-block: .7rem 1.25rem; font-size: clamp(3rem, 8vw, 6.6rem); line-height: .96; }
+    .intro { max-width: 38rem; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.18rem); }
+    .actions { margin-top: 1.6rem; }
+    .button { display: inline-block; background: var(--accent); border: 1px solid var(--accent); border-radius: .3rem; color: white; font-weight: 700; padding: .7rem 1rem; text-decoration: none; }
+    .button:hover { background: #164632; }
+    .button:focus-visible { outline-color: var(--accent); }
+    .profile { background: var(--tint); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 1.25rem; }
+    .profile div + div { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--line); }
+    dd { font-size: .95rem; }
+    main section + section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+    h2 { font-size: clamp(2.35rem, 6vw, 4.2rem); line-height: 1.05; margin-bottom: 1.4rem; }
+    h3 { font-size: 1.16rem; line-height: 1.25; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; min-width: 0; background: #fffefa; border: 1px solid var(--line); border-radius: .4rem; padding: clamp(1rem, 3vw, 1.6rem); }
+    .card p:not(.project-type), .details p { color: var(--muted); }
+    .card a { margin-top: auto; padding-block: .25rem; font-weight: 650; }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+    .details h3 { margin-bottom: .65rem; }
+    .credentials li + li { margin-top: .55rem; }
+    .contact p { max-width: 38rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .87rem; }
+    @media (max-width: 43rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .details, .projects { grid-template-columns: minmax(0, 1fr); }
+      .hero { gap: 1.6rem; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="signature" href="#top">Sourabh Kushwah</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="kicker">Data analytics &amp; applied AI</p>
+        <h1 id="name">Sourabh<br>Kushwah</h1>
+        <p class="intro">I use Python and SQL to explore data and build practical projects, from recognizing licence plates to monitoring weather with sensors.</p>
+        <div class="actions">
+          <a class="button" href="#projects">View projects</a>
+          <a href="https://github.com/sourabhk2003">GitHub profile</a>
+        </div>
+      </div>
+      <dl class="profile">
+        <div><dt>Education</dt><dd>B.Tech in Information Technology, specializing in AI and Robotics</dd></div>
+        <div><dt>Core tools</dt><dd>Python, SQL, Excel and Power BI</dd></div>
+        <div><dt>Currently learning</dt><dd>Machine learning and generative AI</dd></div>
+      </dl>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <div class="projects">
+        <article class="card">
+          <p class="project-type">Computer vision</p>
+          <h3>Automatic Licence Plate Recognition</h3>
+          <p>A computer vision project that detects and recognizes vehicle licence plates.</p>
+          <a href="https://github.com/sourabhk2003/Automatic-Licence-Plate-Recognition">Licence plate recognition source</a>
+        </article>
+        <article class="card">
+          <p class="project-type">IoT · Sensor data</p>
+          <h3>Smart Weather Station</h3>
+          <p>Measures temperature, humidity, rain, and light with an ESP8266, then displays readings on an LCD and publishes them to Adafruit IO.</p>
+          <a href="https://github.com/sourabhk2003/Smart-Weather-Station">Weather station source</a>
+        </article>
+        <article class="card">
+          <p class="project-type">Python · Computer vision</p>
+          <h3>Music Controller by Hand</h3>
+          <p>Uses hand gestures as input for music playback controls.</p>
+          <a href="https://github.com/sourabhk2003/Music_Controller_by_Hand">Music controller source</a>
+        </article>
+        <article class="card">
+          <p class="project-type">Python · Pygame</p>
+          <h3>Alien Invasion</h3>
+          <p>A 2D arcade shooter built with Python and Pygame.</p>
+          <a href="https://github.com/sourabhk2003/Alien-Invasion">Alien Invasion source</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="background" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <div class="details">
+        <div>
+          <h3>Skills &amp; interests</h3>
+          <p>My analytics toolkit includes SQL, Excel, Power BI, Tableau, and BigQuery. I also use Python and C++ and practice data structures and algorithms.</p>
+        </div>
+        <div>
+          <h3>Selected training</h3>
+          <ul class="credentials">
+            <li><a href="https://cs50.harvard.edu/certificates/fea61895-8aea-4e4e-ab6b-8ae7cc3fab42">CS50’s Introduction to Computer Science</a></li>
+            <li><a href="https://courses.opencv.org/certificates/c7511705e6f64b8c8bc4980b1447a912">OpenCV Bootcamp</a></li>
+            <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/hzmoNKtzvAzXsEqx8_T6kdcdKSTfg2aotxT_deNh3Y2YfMHSpKwav_1738080151532_completion_certificate.pdf">Accenture Data Analytics and Visualization Job Simulation</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Connect on LinkedIn to talk about data analytics, applied AI, or one of the projects above.</p>
+      <div class="actions">
+        <a class="button" href="https://www.linkedin.com/in/sourabh-kushwah/">Connect on LinkedIn</a>
+        <a href="https://github.com/sourabhk2003">GitHub profile</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Sourabh Kushwah</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
