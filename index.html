@@ -13,14 +13,13 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #fffaf3;
+      --paper: #f8fafc;
       --white: #ffffff;
-      --ink: #28203d;
-      --muted: #554966;
-      --line: #e5d7c3;
-      --accent: #793c19;
-      --amber: #f7c56b;
-      --cream: #fff0d9;
+      --ink: #17243a;
+      --muted: #475569;
+      --line: #d5dee9;
+      --accent: #244c78;
+      --surface: #edf3f9;
       --mono: ui-monospace, "Cascadia Mono", "Courier New", monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -37,11 +36,12 @@
     .site-header { border-bottom: 1px solid var(--line); }
     .hero {
       background:
-        linear-gradient(90deg, #fff8ed 0%, #fff8edee 42%, #fff8ed88 67%, transparent 100%),
+        linear-gradient(90deg, #eaf1f9 0%, #eaf1f9f5 42%, #eaf1f99c 67%, #eaf1f93d 100%),
         url("images/analytics-hero.webp") right center / cover no-repeat,
-        var(--cream);
+        #c4d4e8;
+      background-blend-mode: normal, luminosity;
     }
-    .contact { background: var(--cream); }
+    .contact { background: var(--surface); }
     .header-row, nav ul, .actions, .footer-row { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.4rem; }
     .header-row, .footer-row { justify-content: space-between; padding-block: 1.15rem; }
     .signature, nav a, .kicker, .project-type, .hero-action, footer { font: 700 .76rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -71,11 +71,8 @@
     h2 { font: 500 clamp(2.8rem, 8vw, 6rem)/.98 Georgia, serif; letter-spacing: -.055em; margin-bottom: 1.5rem; }
     .statement { max-width: 52rem; font: clamp(1.55rem, 4vw, 3.1rem)/1.22 Georgia, serif; }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
-    .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: .8rem .8rem 1rem; background: #f1e8ff; border: 1px solid var(--line); border-radius: .75rem; }
-    .card:nth-child(2) { background: #eef9f3; }
-    .card:nth-child(3) { background: #ffeadb; }
-    .card:nth-child(4) { background: #e9efff; }
-    .project-art { display: block; width: 100%; height: auto; margin-bottom: .5rem; background: var(--cream); border-radius: .45rem; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: .8rem .8rem 1rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; }
+    .project-art { display: block; width: 100%; height: auto; margin-bottom: .5rem; background: var(--surface); border-radius: .45rem; }
     .project-type { color: var(--muted); }
     h3 { font-size: clamp(1.15rem, 2.5vw, 1.65rem); line-height: 1.2; }
     .card p:not(.project-type), .details p { color: var(--muted); }
@@ -100,7 +97,7 @@
       font-weight: 700;
       text-decoration: none;
     }
-    .social-button:hover { background: #faf0e0; }
+    .social-button:hover { background: #e3edf8; }
     .social-button svg { width: 1.15rem; height: 1.15rem; flex: none; fill: currentColor; }
     .social-linkedin { color: var(--accent); }
     footer { border-top: 1px solid var(--line); }
@@ -110,7 +107,7 @@
       .hero {
         min-height: auto;
         background-image:
-          linear-gradient(90deg, #fff8edf5, #fff8edcb),
+          linear-gradient(90deg, #eaf1f9fa, #eaf1f9ba),
           url("images/analytics-hero.webp");
       }
     }
