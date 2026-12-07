@@ -37,9 +37,8 @@
     .site-header { border-bottom: 1px solid var(--line); }
     .hero {
       background:
-        radial-gradient(ellipse at 82% 16%, #ffc76dcc, transparent 54%),
-        radial-gradient(ellipse at 12% 100%, #f7bfa98c, transparent 53%),
-        repeating-linear-gradient(90deg, #793c1910 0 1px, transparent 1px 48px),
+        linear-gradient(90deg, #fff8ed 0%, #fff8edee 42%, #fff8ed88 67%, transparent 100%),
+        url("images/analytics-hero.webp") right center / cover no-repeat,
         var(--cream);
     }
     .contact { background: var(--cream); }
@@ -108,7 +107,12 @@
     @media (max-width: 40rem) {
       .wrap { width: calc(100% - 2rem); }
       .details, .projects { grid-template-columns: minmax(0, 1fr); }
-      .hero { min-height: auto; }
+      .hero {
+        min-height: auto;
+        background-image:
+          linear-gradient(90deg, #fff8edf5, #fff8edcb),
+          url("images/analytics-hero.webp");
+      }
     }
   </style>
 </head>
