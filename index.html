@@ -68,12 +68,7 @@
     .statement em { color: var(--violet); }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
     .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; }
-    .project-art { align-self: stretch; margin-bottom: .5rem; min-height: clamp(7rem, 19vw, 15rem); display: grid; place-items: center; color: #fff; overflow: hidden; background-color: var(--art); background-image: repeating-linear-gradient(0deg, transparent 0 23px, #ffffff14 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, #ffffff14 23px 24px); }
-    .project-art span { font: 700 clamp(1.25rem, 4vw, 3rem)/1 var(--mono); letter-spacing: .06em; padding: .55em .65em; border: 1px solid #ffffff80; background: var(--art); }
-    .vision { --art: #3c2e66; }
-    .weather { --art: #254f4a; }
-    .gesture { --art: #653448; }
-    .arcade { --art: #34436b; }
+    .project-art { display: block; width: 100%; height: auto; margin-bottom: .5rem; background: var(--night); }
     .project-type { color: var(--violet); }
     h3 { font-size: clamp(1.15rem, 2.5vw, 1.65rem); line-height: 1.2; }
     .card p:not(.project-type), .details p { color: var(--muted); }
@@ -130,28 +125,28 @@
       <h2 id="projects-title">Selected projects</h2>
       <div class="projects">
         <article class="card">
-          <div class="project-art vision" aria-hidden="true"><span>[ PLATE ]</span></div>
+          <img class="project-art" src="images/licence-plate.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of a detection box around a car’s licence plate on a rainy street">
           <p class="project-type">Computer vision</p>
           <h3>Automatic Licence Plate Recognition</h3>
           <p>A computer vision project that detects and recognizes vehicle licence plates.</p>
           <a href="https://github.com/sourabhk2003/Automatic-Licence-Plate-Recognition">Licence plate recognition source</a>
         </article>
         <article class="card">
-          <div class="project-art weather" aria-hidden="true"><span>°C / %</span></div>
+          <img class="project-art" src="images/weather-station.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of a weather sensor and display wired to a breadboard beside a rainy window">
           <p class="project-type">IoT · Sensor data</p>
           <h3>Smart Weather Station</h3>
           <p>Measures temperature, humidity, rain, and light with an ESP8266, then displays readings on an LCD and publishes them to Adafruit IO.</p>
           <a href="https://github.com/sourabhk2003/Smart-Weather-Station">Weather station source</a>
         </article>
         <article class="card">
-          <div class="project-art gesture" aria-hidden="true"><span>‹ PLAY ›</span></div>
+          <img class="project-art" src="images/music-gestures.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of hand-tracking landmarks beside headphones and an audio waveform">
           <p class="project-type">Python · Computer vision</p>
           <h3>Music Controller by Hand</h3>
           <p>Uses hand gestures as input for music playback controls.</p>
           <a href="https://github.com/sourabhk2003/Music_Controller_by_Hand">Music controller source</a>
         </article>
         <article class="card">
-          <div class="project-art arcade" aria-hidden="true"><span>1 UP</span></div>
+          <img class="project-art" src="images/alien-invasion.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of a small spacecraft facing a formation of alien ships">
           <p class="project-type">Python · Pygame</p>
           <h3>Alien Invasion</h3>
           <p>A 2D arcade shooter built with Python and Pygame.</p>
@@ -168,8 +163,11 @@
           <p>My analytics toolkit includes SQL, Excel, Power BI, Tableau, and BigQuery. I also use Python and C++ and practice data structures and algorithms.</p>
         </div>
         <div>
-          <h3>Selected training</h3>
+          <h3>Certifications &amp; training</h3>
           <ul class="credentials">
+            <li>Oracle Agentic AI Certified Foundations Associate · <time datetime="2026-11">Nov 2026</time></li>
+            <li>Oracle Fusion Cloud Applications HCM Process Essentials · <time datetime="2026-11">Nov 2026</time></li>
+            <li><a href="https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/lex_auth_0125409616243425281061_shared/1-be6810ef-aed2-48ce-b78c-8c156f1dbb44.pdf">Programming Fundamentals Using Python, Part 1</a> · Infosys Springboard · <time datetime="2025-06">Jun 2025</time></li>
             <li><a href="https://cs50.harvard.edu/certificates/fea61895-8aea-4e4e-ab6b-8ae7cc3fab42">CS50’s Introduction to Computer Science</a></li>
             <li><a href="https://courses.opencv.org/certificates/c7511705e6f64b8c8bc4980b1447a912">OpenCV Bootcamp</a></li>
             <li><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/hzmoNKtzvAzXsEqx8_T6kdcdKSTfg2aotxT_deNh3Y2YfMHSpKwav_1738080151532_completion_certificate.pdf">Accenture Data Analytics and Visualization Job Simulation</a></li>
