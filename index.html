@@ -12,14 +12,14 @@
   <title>Sourabh Kushwah | Data Analytics &amp; Applied AI</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f8fafc;
-      --white: #ffffff;
-      --ink: #17243a;
-      --muted: #475569;
-      --line: #d5dee9;
-      --accent: #244c78;
-      --surface: #edf3f9;
+      color-scheme: dark;
+      --paper: #0d1728;
+      --panel: #15243a;
+      --ink: #edf3fb;
+      --muted: #b6c6dc;
+      --line: #384e69;
+      --accent: #93c5ff;
+      --surface: #112139;
       --mono: ui-monospace, "Cascadia Mono", "Courier New", monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -30,15 +30,15 @@
     a:hover { text-decoration-thickness: .14em; }
     :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
     .wrap { width: min(100% - 3rem, 74rem); margin-inline: auto; }
-    .skip { position: absolute; z-index: 2; inset: .6rem auto auto .6rem; transform: translateY(-150%); background: var(--white); color: var(--ink); padding: .5rem 1rem; }
+    .skip { position: absolute; z-index: 2; inset: .6rem auto auto .6rem; transform: translateY(-150%); background: var(--panel); color: var(--ink); padding: .5rem 1rem; }
     .skip:focus { transform: none; }
     .site-header, footer { background: var(--paper); }
     .site-header { border-bottom: 1px solid var(--line); }
     .hero {
       background:
-        linear-gradient(90deg, #eaf1f9 0%, #eaf1f9f5 42%, #eaf1f99c 67%, #eaf1f93d 100%),
+        linear-gradient(90deg, #0b1628 0%, #0b1628f5 38%, #0b1628d6 67%, #0b1628bd 100%),
         url("images/analytics-hero.webp") right center / cover no-repeat,
-        #c4d4e8;
+        #25466a;
       background-blend-mode: normal, luminosity;
     }
     .contact { background: var(--surface); }
@@ -71,7 +71,7 @@
     h2 { font: 500 clamp(2.8rem, 8vw, 6rem)/.98 Georgia, serif; letter-spacing: -.055em; margin-bottom: 1.5rem; }
     .statement { max-width: 52rem; font: clamp(1.55rem, 4vw, 3.1rem)/1.22 Georgia, serif; }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
-    .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: .8rem .8rem 1rem; background: var(--white); border: 1px solid var(--line); border-radius: .75rem; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: .8rem .8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
     .project-art { display: block; width: 100%; height: auto; margin-bottom: .5rem; background: var(--surface); border-radius: .45rem; }
     .project-type { color: var(--muted); }
     h3 { font-size: clamp(1.15rem, 2.5vw, 1.65rem); line-height: 1.2; }
@@ -92,12 +92,12 @@
       padding: .6rem 1rem;
       border: 1px solid var(--line);
       border-radius: .45rem;
-      background: var(--white);
+      background: var(--panel);
       color: var(--ink);
       font-weight: 700;
       text-decoration: none;
     }
-    .social-button:hover { background: #e3edf8; }
+    .social-button:hover { background: #203653; }
     .social-button svg { width: 1.15rem; height: 1.15rem; flex: none; fill: currentColor; }
     .social-linkedin { color: var(--accent); }
     footer { border-top: 1px solid var(--line); }
@@ -107,7 +107,7 @@
       .hero {
         min-height: auto;
         background-image:
-          linear-gradient(90deg, #eaf1f9fa, #eaf1f9ba),
+          linear-gradient(90deg, #0b1628f5, #0b1628df),
           url("images/analytics-hero.webp");
       }
     }
