@@ -66,7 +66,6 @@
     .intro { max-width: 36rem; color: var(--muted); font: italic clamp(1.2rem, 2.5vw, 1.75rem)/1.45 Georgia, serif; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
     .hero-action { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .65rem .9rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--paper); color: var(--accent); }
-    .resume-button { background: #f5c542; border-color: #c89412; color: #18263b; }
     .section { padding-block: clamp(3.5rem, 9vw, 7.5rem); }
     .section + .section { border-top: 1px solid var(--line); }
     h2 { font: 500 clamp(2.8rem, 8vw, 6rem)/.98 Georgia, serif; letter-spacing: -.055em; margin-bottom: 1.5rem; }
@@ -86,25 +85,36 @@
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: .8rem;
-      background: radial-gradient(circle, #24466b, var(--surface) 70%);
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #24466b, var(--surface) 70%);
       isolation: isolate;
     }
     .skill-orbit {
       position: absolute;
       inset: 50% auto auto 50%;
-      width: var(--size);
-      height: var(--size);
+      width: min(72%, 14.5rem);
+      aspect-ratio: 2.35;
       transform: translate(-50%, -50%) rotate(var(--tilt));
       border: 1px solid #93c5ff77;
       border-radius: 50%;
-      animation: none;
+      pointer-events: none;
     }
-    .skill-orbit:hover, .skill-orbit:focus-within { animation-play-state: paused; }
+    .skill-map::before {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 1.5rem;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #f5faff, #6095cb 48%, #253d59 80%);
+      box-shadow: 0 0 1.25rem #93c5ff66;
+    }
     .skill-label {
       position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--tilt)));
+      pointer-events: auto;
       padding: .35rem .5rem;
       border: 1px solid #93c5ff99;
       border-radius: 999px;
@@ -115,6 +125,16 @@
       transition: background .18s ease, color .18s ease;
     }
     .skill-label:hover, .skill-label:focus-visible { background: var(--accent); color: var(--paper); }
+    .skill-label::before {
+      content: "";
+      display: inline-block;
+      width: .42rem;
+      aspect-ratio: 1;
+      margin-right: .3rem;
+      border-radius: 50%;
+      background: #77baff;
+      box-shadow: 0 0 .45rem #77baff;
+    }
     @media (prefers-reduced-motion: reduce) { .skill-label { transition: none; } }
     .contact {
       --signal: #93c5ff52;
@@ -194,7 +214,6 @@
         <div class="hero-bottom">
           <p class="intro">I build with Python and SQL, from computer vision experiments to tools that make sensor data easier to read.</p>
           <div class="hero-actions">
-            <a class="hero-action resume-button" href="sourabh-kushwah-resume.pdf">View résumé (PDF)</a>
             <a class="hero-action" href="#projects">Explore projects ↓</a>
           </div>
         </div>
@@ -209,10 +228,16 @@
         </div>
         <div class="skill-map" id="skill-map" aria-label="Interactive skill map. Move your cursor over a skill.">
           <div aria-label="Animated skills moving along circular paths">
-            <span class="skill-orbit" style="--size: 9rem; --tilt: 18deg; --speed: 8;"><span class="skill-label" tabindex="0">PYTHON</span></span>
-            <span class="skill-orbit" style="--size: 12rem; --tilt: 72deg; --speed: 11;"><span class="skill-label" tabindex="0">SQL</span></span>
-            <span class="skill-orbit" style="--size: 15rem; --tilt: 142deg; --speed: 14;"><span class="skill-label" tabindex="0">AI</span></span>
-            <span class="skill-orbit" style="--size: 18rem; --tilt: 210deg; --speed: 17;"><span class="skill-label" tabindex="0">VISION</span></span>
+            <span class="skill-orbit" style="--tilt: 15deg;" data-period="5.5">
+              <span class="skill-label" style="--x: 100%; --y: 50%;" data-phase="0" tabindex="0">PYTHON</span>
+              <span class="skill-label" style="--x: 0%; --y: 50%;" data-phase=".5" tabindex="0">SQL</span>
+            </span>
+            <span class="skill-orbit" style="--tilt: 75deg;" data-period="6.5">
+              <span class="skill-label" style="--x: 85.36%; --y: 85.36%;" data-phase=".125" tabindex="0">AI</span>
+            </span>
+            <span class="skill-orbit" style="--tilt: 135deg;" data-period="7.5">
+              <span class="skill-label" style="--x: 14.64%; --y: 14.64%;" data-phase=".625" tabindex="0">VISION</span>
+            </span>
           </div>
         </div>
       </div>
@@ -312,25 +337,35 @@
   </footer>
   <script>
     const skillMap = document.querySelector('#skill-map');
-    const paths = [...skillMap.querySelectorAll('.skill-orbit')];
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let lastFrame = performance.now();
-    let elapsed = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const skills = Array.from(skillMap.querySelectorAll('.skill-label'), label => ({
+      label,
+      phase: Number(label.dataset.phase),
+      period: Number(label.parentElement.dataset.period) * 1000
+    }));
+    let lastFrame;
+    let frame;
+
     function revolve(now) {
-      const delta = Math.min(now - lastFrame, 80);
+      const delta = lastFrame === undefined ? 0 : Math.min(now - lastFrame, 50);
       lastFrame = now;
-      if (!reducedMotion) elapsed += delta;
-      paths.forEach(path => {
-        const label = path.querySelector('.skill-label');
-        const angle = elapsed / 1000 / Number.parseFloat(getComputedStyle(path).getPropertyValue('--speed')) * Math.PI * 2;
-        const radiusX = path.clientWidth / 2;
-        const radiusY = path.clientHeight / 2;
-        label.style.left = (50 + Math.cos(angle) * radiusX / path.clientWidth * 100) + '%';
-        label.style.top = (50 + Math.sin(angle) * radiusY / path.clientHeight * 100) + '%';
+      skills.forEach(skill => {
+        if (skill.label.matches(':hover, :focus-visible')) return;
+        skill.phase = (skill.phase + delta / skill.period) % 1;
+        const angle = skill.phase * 2 * Math.PI;
+        skill.label.style.setProperty('--x', (50 + 50 * Math.cos(angle)) + '%');
+        skill.label.style.setProperty('--y', (50 + 50 * Math.sin(angle)) + '%');
       });
-      requestAnimationFrame(revolve);
+      frame = requestAnimationFrame(revolve);
     }
-    requestAnimationFrame(revolve);
+
+    function syncOrbitMotion() {
+      cancelAnimationFrame(frame);
+      lastFrame = undefined;
+      frame = reducedMotion.matches ? undefined : requestAnimationFrame(revolve);
+    }
+    reducedMotion.addEventListener('change', syncOrbitMotion);
+    syncOrbitMotion();
     skillMap.addEventListener('pointermove', event => {
       const bounds = skillMap.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - .5;
