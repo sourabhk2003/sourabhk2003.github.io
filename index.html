@@ -66,6 +66,7 @@
     .intro { max-width: 36rem; color: var(--muted); font: italic clamp(1.2rem, 2.5vw, 1.75rem)/1.45 Georgia, serif; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
     .hero-action { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .65rem .9rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--paper); color: var(--accent); }
+    .resume-button { background: #f5c542; border-color: #c89412; color: #18263b; }
     .section { padding-block: clamp(3.5rem, 9vw, 7.5rem); }
     .section + .section { border-top: 1px solid var(--line); }
     h2 { font: 500 clamp(2.8rem, 8vw, 6rem)/.98 Georgia, serif; letter-spacing: -.055em; margin-bottom: 1.5rem; }
@@ -214,6 +215,7 @@
         <div class="hero-bottom">
           <p class="intro">I build with Python and SQL, from computer vision experiments to tools that make sensor data easier to read.</p>
           <div class="hero-actions">
+            <a class="hero-action resume-button" href="sourabh-kushwah-resume.pdf">View résumé (PDF)</a>
             <a class="hero-action" href="#projects">Explore projects ↓</a>
           </div>
         </div>
@@ -344,28 +346,22 @@
       period: Number(label.parentElement.dataset.period) * 1000
     }));
     let lastFrame;
-    let frame;
 
     function revolve(now) {
       const delta = lastFrame === undefined ? 0 : Math.min(now - lastFrame, 50);
       lastFrame = now;
+      const speed = reducedMotion.matches ? .4 : 1;
       skills.forEach(skill => {
         if (skill.label.matches(':hover, :focus-visible')) return;
-        skill.phase = (skill.phase + delta / skill.period) % 1;
+        skill.phase = (skill.phase + delta * speed / skill.period) % 1;
         const angle = skill.phase * 2 * Math.PI;
         skill.label.style.setProperty('--x', (50 + 50 * Math.cos(angle)) + '%');
         skill.label.style.setProperty('--y', (50 + 50 * Math.sin(angle)) + '%');
       });
-      frame = requestAnimationFrame(revolve);
+      requestAnimationFrame(revolve);
     }
 
-    function syncOrbitMotion() {
-      cancelAnimationFrame(frame);
-      lastFrame = undefined;
-      frame = reducedMotion.matches ? undefined : requestAnimationFrame(revolve);
-    }
-    reducedMotion.addEventListener('change', syncOrbitMotion);
-    syncOrbitMotion();
+    requestAnimationFrame(revolve);
     skillMap.addEventListener('pointermove', event => {
       const bounds = skillMap.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - .5;
