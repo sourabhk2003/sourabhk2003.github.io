@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sourabh Kushwah’s portfolio. Explore projects in computer vision, sensor data, and Python, plus training in data analytics and machine learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sourabh Kushwah | Data Analytics & Applied AI">
+  <meta property="og:description" content="Projects in computer vision, sensor data, and Python.">
+  <meta property="og:url" content="https://sourabhkushwah.me/">
+  <link rel="canonical" href="https://sourabhkushwah.me/">
+  <title>Sourabh Kushwah | Data Analytics &amp; Applied AI</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #0d1728;
+      --panel: #15243a;
+      --ink: #edf3fb;
+      --muted: #b6c6dc;
+      --line: #384e69;
+      --accent: #93c5ff;
+      --surface: #112139;
+      --mono: ui-monospace, "Cascadia Mono", "Courier New", monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 system-ui, sans-serif; }
+    :where(h1, h2, h3, p, ul) { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-underline-offset: .28em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(100% - 3rem, 74rem); margin-inline: auto; }
+    .skip { position: absolute; z-index: 2; inset: .6rem auto auto .6rem; transform: translateY(-150%); background: var(--panel); color: var(--ink); padding: .5rem 1rem; }
+    .skip:focus { transform: none; }
+    .site-header, footer { background: var(--paper); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .hero {
+      background:
+        linear-gradient(90deg, #0b1628 0%, #0b1628f5 38%, #0b1628d6 67%, #0b1628bd 100%),
+        url("images/analytics-hero.webp") right center / cover no-repeat,
+        #25466a;
+      background-blend-mode: normal, luminosity;
+    }
+    .contact { background: var(--surface); }
+    .header-row, nav ul, .actions, .footer-row { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1.4rem; }
+    .header-row, .footer-row { justify-content: space-between; padding-block: 1.15rem; }
+    .signature, nav a, .kicker, .project-type, .hero-action, footer { font: 700 .76rem/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .signature, nav a, .hero-action { text-decoration: none; }
+    nav a:hover, .hero-action:hover { text-decoration: underline; }
+    .hero {
+      display: grid;
+      align-items: center;
+      min-height: 64svh;
+      padding-block: clamp(4rem, 9vw, 7rem);
+    }
+    .hero-content { display: grid; gap: clamp(2rem, 6vw, 4rem); }
+    .kicker { color: var(--accent); }
+    h1 {
+      font-size: clamp(3rem, 10vw, 8.5rem);
+      line-height: .92;
+      font-weight: 750;
+      letter-spacing: -.06em;
+    }
+    h1 span { display: inline-block; color: var(--accent); }
+    .hero-bottom { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .intro { max-width: 36rem; color: var(--muted); font: italic clamp(1.2rem, 2.5vw, 1.75rem)/1.45 Georgia, serif; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .hero-action { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .65rem .9rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--paper); color: var(--accent); }
+    .section { padding-block: clamp(3.5rem, 9vw, 7.5rem); }
+    .section + .section { border-top: 1px solid var(--line); }
+    h2 { font: 500 clamp(2.8rem, 8vw, 6rem)/.98 Georgia, serif; letter-spacing: -.055em; margin-bottom: 1.5rem; }
+    .statement { max-width: 52rem; font: clamp(1.55rem, 4vw, 3.1rem)/1.22 Georgia, serif; }
+    .about {
+      background: radial-gradient(ellipse at 88% 54%, #213f61, transparent 52%), var(--paper);
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+    .skill-map {
+      position: relative;
+      min-height: 18rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #24466b, var(--surface) 70%);
+      isolation: isolate;
+    }
+    .skill-orbit {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: min(72%, 14.5rem);
+      aspect-ratio: 2.35;
+      transform: translate(-50%, -50%) rotate(var(--tilt));
+      border: 1px solid #93c5ff77;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .skill-map::before {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 1.5rem;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #f5faff, #6095cb 48%, #253d59 80%);
+      box-shadow: 0 0 1.25rem #93c5ff66;
+    }
+    .skill-label {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%) rotate(calc(-1 * var(--tilt)));
+      pointer-events: auto;
+      padding: .35rem .5rem;
+      border: 1px solid #93c5ff99;
+      border-radius: 999px;
+      background: #152a44;
+      color: #e5f1ff;
+      font: 700 .62rem/1 var(--mono);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease;
+    }
+    .skill-label:hover, .skill-label:focus-visible { background: var(--accent); color: var(--paper); }
+    .skill-label::before {
+      content: "";
+      display: inline-block;
+      width: .42rem;
+      aspect-ratio: 1;
+      margin-right: .3rem;
+      border-radius: 50%;
+      background: #77baff;
+      box-shadow: 0 0 .45rem #77baff;
+    }
+    @media (prefers-reduced-motion: reduce) { .skill-label { transition: none; } }
+    .contact {
+      --signal: #93c5ff52;
+      background:
+        radial-gradient(circle at 79% 38%, var(--signal) 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 66%, var(--signal) 0 4px, transparent 5px),
+        radial-gradient(circle at 69% 73%, var(--signal) 0 2px, transparent 3px),
+        repeating-radial-gradient(circle at 82% 51%, transparent 0 35px, #93c5ff1d 36px 37px, transparent 38px 48px),
+        radial-gradient(ellipse at 82% 50%, #24466b, transparent 45%),
+        var(--surface);
+    }
+    .contact:has(a:is(:hover, :focus-visible)) { --signal: #93c5ff; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
+    .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: .8rem .8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
+    .project-art { display: block; width: 100%; height: auto; margin-bottom: .5rem; background: var(--surface); border-radius: .45rem; }
+    .project-type { color: var(--muted); }
+    h3 { font-size: clamp(1.15rem, 2.5vw, 1.65rem); line-height: 1.2; }
+    .card p:not(.project-type), .details p { color: var(--muted); }
+    .card a { margin-top: auto; padding-block: .2rem; color: var(--accent); font-weight: 650; }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+    .details h3 { margin-bottom: .65rem; }
+    .credentials li + li { margin-top: .55rem; }
+    .contact p { max-width: 38rem; color: var(--muted); }
+    .contact .contact-email { margin-top: .6rem; color: var(--accent); overflow-wrap: anywhere; }
+    .actions { margin-top: 1.5rem; gap: .75rem; }
+    .social-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      min-height: 3rem;
+      padding: .6rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: .45rem;
+      background: var(--panel);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .social-button:hover { background: #203653; }
+    .social-button svg { width: 1.15rem; height: 1.15rem; flex: none; fill: currentColor; }
+    .social-linkedin { color: var(--accent); }
+    footer { border-top: 1px solid var(--line); }
+    @media (max-width: 40rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .details, .projects { grid-template-columns: minmax(0, 1fr); }
+      .about-layout { grid-template-columns: minmax(0, 1fr); }
+      .hero {
+        min-height: auto;
+        background-image:
+          linear-gradient(90deg, #0b1628f5, #0b1628df),
+          url("images/analytics-hero.webp");
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="signature" href="#top">Sourabh Kushwah</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap hero-content">
+        <p class="kicker">Data analytics · Applied AI</p>
+        <h1 id="name">Sourabh <span>Kushwah</span></h1>
+        <div class="hero-bottom">
+          <p class="intro">I build with Python and SQL, from computer vision experiments to tools that make sensor data easier to read.</p>
+          <div class="hero-actions">
+            <a class="hero-action" href="#projects">Explore projects ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p class="statement">I studied Information Technology with a focus on <em>AI and Robotics</em>. I’m now exploring machine learning and generative AI through hands-on projects.</p>
+        </div>
+        <div class="skill-map" id="skill-map" aria-label="Interactive skill map. Move your cursor over a skill.">
+          <div aria-label="Animated skills moving along circular paths">
+            <span class="skill-orbit" style="--tilt: 15deg;" data-period="5.5">
+              <span class="skill-label" style="--x: 100%; --y: 50%;" data-phase="0" tabindex="0">PYTHON</span>
+              <span class="skill-label" style="--x: 0%; --y: 50%;" data-phase=".5" tabindex="0">SQL</span>
+            </span>
+            <span class="skill-orbit" style="--tilt: 75deg;" data-period="6.5">
+              <span class="skill-label" style="--x: 85.36%; --y: 85.36%;" data-phase=".125" tabindex="0">AI</span>
+            </span>
+            <span class="skill-orbit" style="--tilt: 135deg;" data-period="7.5">
+              <span class="skill-label" style="--x: 14.64%; --y: 14.64%;" data-phase=".625" tabindex="0">VISION</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected projects</h2>
+      <div class="projects">
+        <article class="card">
+          <img class="project-art" src="images/licence-plate.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of a detection box around a car’s licence plate on a rainy street">
+          <p class="project-type">Computer vision</p>
+          <h3>Automatic Licence Plate Recognition</h3>
+          <p>A computer vision project that detects and recognizes vehicle licence plates.</p>
+          <a href="https://github.com/sourabhk2003/Automatic-Licence-Plate-Recognition">Licence plate recognition source</a>
+        </article>
+        <article class="card">
+          <img class="project-art" src="images/weather-station.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of a weather sensor and display wired to a breadboard beside a rainy window">
+          <p class="project-type">IoT · Sensor data</p>
+          <h3>Smart Weather Station</h3>
+          <p>Measures temperature, humidity, rain, and light with an ESP8266, then displays readings on an LCD and publishes them to Adafruit IO.</p>
+          <a href="https://github.com/sourabhk2003/Smart-Weather-Station">Weather station source</a>
+        </article>
+        <article class="card">
+          <img class="project-art" src="images/music-gestures.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of hand-tracking landmarks beside headphones and an audio waveform">
+          <p class="project-type">Python · Computer vision</p>
+          <h3>Music Controller by Hand</h3>
+          <p>Uses hand gestures as input for music playback controls.</p>
+          <a href="https://github.com/sourabhk2003/Music_Controller_by_Hand">Music controller source</a>
+        </article>
+        <article class="card">
+          <img class="project-art" src="images/alien-invasion.webp" width="1200" height="525" loading="lazy" decoding="async" alt="Illustration of a small spacecraft facing a formation of alien ships">
+          <p class="project-type">Python · Pygame</p>
+          <h3>Alien Invasion</h3>
+          <p>A 2D arcade shooter built with Python and Pygame.</p>
+          <a href="https://github.com/sourabhk2003/Alien-Invasion">Alien Invasion source</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="background" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <div class="details">
+        <div>
+          <h3>Skills &amp; interests</h3>
+          <p>My analytics toolkit includes SQL, Excel, Power BI, Tableau, and BigQuery. I also use Python and C++ and practice data structures and algorithms.</p>
+        </div>
+        <div>
+          <h3>Certifications &amp; training</h3>
+          <ul class="credentials">
+            <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=059B6710480D82D4F2FEB0D693DF506B1A02A0F9565396CB7FF6A082B878B39F">Oracle Agentic AI Certified Foundations Associate</a> · <time datetime="2026-11">Nov 2026</time></li>
+            <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=6A6F63B9FB4646D2BFB7C413AC11396EFEBD8569C362EF323096A0DA094774C4">Oracle Fusion Cloud Applications HCM Process Essentials</a> · <time datetime="2026-11">Nov 2026</time></li>
+            <li><a href="https://infyspringboard.onwingspan.com/public-assets/infosysheadstart/cert/lex_auth_0125409616243425281061_shared/1-be6810ef-aed2-48ce-b78c-8c156f1dbb44.pdf">Programming Fundamentals Using Python, Part 1</a> · Infosys Springboard · <time datetime="2025-06">Jun 2025</time></li>
+            <li><a href="https://cs50.harvard.edu/certificates/fea61895-8aea-4e4e-ab6b-8ae7cc3fab42">CS50’s Introduction to Computer Science</a></li>
+            <li><a href="https://courses.opencv.org/certificates/c7511705e6f64b8c8bc4980b1447a912">OpenCV Bootcamp</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Reach out to talk about data analytics, applied AI, or one of the projects above.</p>
+        <div class="actions">
+          <a class="social-button social-linkedin" href="https://www.linkedin.com/in/sourabh-kushwah/">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.26 2.37 4.26 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12Zm1.78 13.02H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z"/>
+            </svg>
+            LinkedIn
+          </a>
+          <a class="social-button" href="https://github.com/sourabhk2003">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58l-.02-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.1-.75.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.5 1 .1-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.48 5.92.43.38.81 1.1.81 2.22l-.01 3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .3Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a class="social-button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sourabh.kushwah.06.08%40gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="#4285f4" d="M0 7.5 4.5 11v10H1.5A1.5 1.5 0 0 1 0 19.5Z"/>
+              <path fill="#34a853" d="M19.5 11 24 7.5v12a1.5 1.5 0 0 1-1.5 1.5h-3Z"/>
+              <path fill="#ea4335" d="M4.5 5.1 12 10.7l7.5-5.6V11L12 16.5 4.5 11Z"/>
+              <path fill="#c5221f" d="M0 5.4a2.2 2.2 0 0 1 3.5-1.8l1 1.5V11L0 7.5Z"/>
+              <path fill="#fbbc04" d="m19.5 5.1 1-1.5A2.2 2.2 0 0 1 24 5.4v2.1L19.5 11Z"/>
+            </svg>
+            Gmail
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Sourabh Kushwah</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <script>
+    const skillMap = document.querySelector('#skill-map');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const skills = Array.from(skillMap.querySelectorAll('.skill-label'), label => ({
+      label,
+      phase: Number(label.dataset.phase),
+      period: Number(label.parentElement.dataset.period) * 1000
+    }));
+    let lastFrame;
+    let frame;
+
+    function revolve(now) {
+      const delta = lastFrame === undefined ? 0 : Math.min(now - lastFrame, 50);
+      lastFrame = now;
+      skills.forEach(skill => {
+        if (skill.label.matches(':hover, :focus-visible')) return;
+        skill.phase = (skill.phase + delta / skill.period) % 1;
+        const angle = skill.phase * 2 * Math.PI;
+        skill.label.style.setProperty('--x', (50 + 50 * Math.cos(angle)) + '%');
+        skill.label.style.setProperty('--y', (50 + 50 * Math.sin(angle)) + '%');
+      });
+      frame = requestAnimationFrame(revolve);
+    }
+
+    function syncOrbitMotion() {
+      cancelAnimationFrame(frame);
+      lastFrame = undefined;
+      frame = reducedMotion.matches ? undefined : requestAnimationFrame(revolve);
+    }
+    reducedMotion.addEventListener('change', syncOrbitMotion);
+    syncOrbitMotion();
+    skillMap.addEventListener('pointermove', event => {
+      const bounds = skillMap.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      skillMap.style.setProperty('--mx', (x * 100 + 50) + '%');
+      skillMap.style.setProperty('--my', (y * 100 + 50) + '%');
+    });
+    skillMap.addEventListener('pointerleave', () => {
+      skillMap.style.setProperty('--mx', '50%');
+      skillMap.style.setProperty('--my', '50%');
+    });
+  </script>
+</body>
+</html>
