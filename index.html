@@ -86,49 +86,58 @@
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: .8rem;
-      background: radial-gradient(circle at 50% 50%, #26486d, var(--surface) 70%);
+      background: radial-gradient(circle, #24466b, var(--surface) 70%);
       isolation: isolate;
     }
-    .skill-map::before {
+    .atom {
       position: absolute;
-      inset: 15%;
-      border: 1px solid #93c5ff33;
-      border-radius: 50%;
-      content: "";
-      box-shadow: 0 0 0 2.5rem #93c5ff0d, 0 0 0 5rem #93c5ff08;
-    }
-    .skill-map::after {
-      position: absolute;
-      left: var(--mx, 50%);
-      top: var(--my, 50%);
-      width: 7rem;
-      height: 7rem;
+      inset: 50% auto auto 50%;
+      width: 8rem;
+      height: 8rem;
       transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: #93c5ff38;
-      filter: blur(1.5rem);
-      pointer-events: none;
-      content: "";
-      transition: left .12s ease-out, top .12s ease-out;
-      z-index: -1;
     }
-    .skill-node {
+    .atom-nucleus {
       position: absolute;
-      left: var(--x);
-      top: var(--y);
+      inset: 50% auto auto 50%;
+      width: 2.7rem;
+      height: 2.7rem;
       transform: translate(-50%, -50%);
-      padding: .45rem .6rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #93c5ff;
+      box-shadow: 0 0 2rem #93c5ff99;
+      color: #10243e;
+      font: 700 .58rem/1 var(--mono);
+    }
+    .orbit {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: var(--orbit);
+      height: calc(var(--orbit) * .52);
+      transform: translate(-50%, -50%) rotate(var(--tilt));
       border: 1px solid #93c5ff77;
+      border-radius: 50%;
+      animation: orbit-spin var(--speed) linear infinite;
+    }
+    .orbit:hover, .orbit:focus-within { animation-play-state: paused; }
+    .electron {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(calc(var(--tilt) * -1));
+      padding: .35rem .5rem;
+      border: 1px solid #93c5ff99;
       border-radius: 999px;
-      background: #152a44dd;
+      background: #152a44;
       color: #e5f1ff;
-      font: 700 .7rem/1 var(--mono);
-      transition: transform .18s ease, background .18s ease;
+      font: 700 .62rem/1 var(--mono);
+      white-space: nowrap;
+      transition: background .18s ease, color .18s ease;
     }
-    .skill-node:hover, .skill-node:focus-visible {
-      transform: translate(-50%, -50%) scale(1.12);
-      background: var(--accent);
-    }
+    .electron:hover, .electron:focus-visible { background: var(--accent); color: var(--paper); }
+    @keyframes orbit-spin { to { transform: translate(-50%, -50%) rotate(calc(var(--tilt) + 360deg)); } }
+    @media (prefers-reduced-motion: reduce) { .orbit { animation-play-state: paused; } }
     .contact {
       --signal: #93c5ff52;
       background:
@@ -221,11 +230,13 @@
           <p class="statement">I studied Information Technology with a focus on <em>AI and Robotics</em>. I’m now exploring machine learning and generative AI through hands-on projects.</p>
         </div>
         <div class="skill-map" id="skill-map" aria-label="Interactive skill map. Move your cursor over a skill.">
-          <span class="skill-node" style="--x: 28%; --y: 32%;" tabindex="0">PYTHON</span>
-          <span class="skill-node" style="--x: 65%; --y: 24%;" tabindex="0">SQL</span>
-          <span class="skill-node" style="--x: 76%; --y: 61%;" tabindex="0">AI</span>
-          <span class="skill-node" style="--x: 38%; --y: 76%;" tabindex="0">VISION</span>
-          <span class="skill-node" style="--x: 50%; --y: 48%;" tabindex="0">DATA</span>
+          <div class="atom" aria-label="Animated skills atom">
+            <span class="atom-nucleus">DATA</span>
+            <span class="orbit" style="--orbit: 12rem; --tilt: 12deg; --speed: 8s;"><span class="electron" tabindex="0">PYTHON</span></span>
+            <span class="orbit" style="--orbit: 14rem; --tilt: 72deg; --speed: 11s;"><span class="electron" tabindex="0">SQL</span></span>
+            <span class="orbit" style="--orbit: 16rem; --tilt: 142deg; --speed: 14s;"><span class="electron" tabindex="0">AI</span></span>
+            <span class="orbit" style="--orbit: 18rem; --tilt: 210deg; --speed: 17s;"><span class="electron" tabindex="0">VISION</span></span>
+          </div>
         </div>
       </div>
     </section>
@@ -324,14 +335,15 @@
   </footer>
   <script>
     const skillMap = document.querySelector('#skill-map');
+    const atom = skillMap.querySelector('.atom');
     skillMap.addEventListener('pointermove', event => {
       const bounds = skillMap.getBoundingClientRect();
-      skillMap.style.setProperty('--mx', ((event.clientX - bounds.left) / bounds.width * 100) + '%');
-      skillMap.style.setProperty('--my', ((event.clientY - bounds.top) / bounds.height * 100) + '%');
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      atom.style.transform = 'translate(calc(-50% + ' + (x * 18).toFixed(1) + 'px), calc(-50% + ' + (y * 12).toFixed(1) + 'px))';
     });
     skillMap.addEventListener('pointerleave', () => {
-      skillMap.style.setProperty('--mx', '50%');
-      skillMap.style.setProperty('--my', '50%');
+      atom.style.transform = 'translate(-50%, -50%)';
     });
   </script>
 </body>
