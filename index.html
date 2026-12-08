@@ -94,17 +94,17 @@
       inset: 50% auto auto 50%;
       width: var(--size);
       height: var(--size);
-      transform: translate(-50%, -50%);
+      transform: translate(-50%, -50%) rotate(var(--tilt));
       border: 1px solid #93c5ff77;
       border-radius: 50%;
-      animation: skill-spin var(--speed) linear infinite;
+      animation: none;
     }
     .skill-orbit:hover, .skill-orbit:focus-within { animation-play-state: paused; }
     .skill-label {
       position: absolute;
-      left: 0;
+      left: 50%;
       top: 50%;
-      transform: translate(-50%, -50%) rotate(calc(var(--tilt) * -1));
+      transform: translate(-50%, -50%);
       padding: .35rem .5rem;
       border: 1px solid #93c5ff99;
       border-radius: 999px;
@@ -115,11 +115,7 @@
       transition: background .18s ease, color .18s ease;
     }
     .skill-label:hover, .skill-label:focus-visible { background: var(--accent); color: var(--paper); }
-    @keyframes skill-spin {
-      from { transform: translate(-50%, -50%) rotate(0deg); }
-      to { transform: translate(-50%, -50%) rotate(360deg); }
-    }
-    @media (prefers-reduced-motion: reduce) { .orbit { animation-play-state: paused; } }
+    @media (prefers-reduced-motion: reduce) { .skill-label { transition: none; } }
     .contact {
       --signal: #93c5ff52;
       background:
@@ -213,10 +209,10 @@
         </div>
         <div class="skill-map" id="skill-map" aria-label="Interactive skill map. Move your cursor over a skill.">
           <div aria-label="Animated skills moving along circular paths">
-            <span class="skill-orbit" style="--size: 9rem; --speed: 8s;"><span class="skill-label" tabindex="0">PYTHON</span></span>
-            <span class="skill-orbit" style="--size: 12rem; --speed: 11s;"><span class="skill-label" tabindex="0">SQL</span></span>
-            <span class="skill-orbit" style="--size: 15rem; --speed: 14s;"><span class="skill-label" tabindex="0">AI</span></span>
-            <span class="skill-orbit" style="--size: 18rem; --speed: 17s;"><span class="skill-label" tabindex="0">VISION</span></span>
+            <span class="skill-orbit" style="--size: 9rem; --tilt: 18deg; --speed: 8;"><span class="skill-label" tabindex="0">PYTHON</span></span>
+            <span class="skill-orbit" style="--size: 12rem; --tilt: 72deg; --speed: 11;"><span class="skill-label" tabindex="0">SQL</span></span>
+            <span class="skill-orbit" style="--size: 15rem; --tilt: 142deg; --speed: 14;"><span class="skill-label" tabindex="0">AI</span></span>
+            <span class="skill-orbit" style="--size: 18rem; --tilt: 210deg; --speed: 17;"><span class="skill-label" tabindex="0">VISION</span></span>
           </div>
         </div>
       </div>
@@ -316,7 +312,25 @@
   </footer>
   <script>
     const skillMap = document.querySelector('#skill-map');
-    const paths = skillMap.querySelectorAll('.skill-orbit');
+    const paths = [...skillMap.querySelectorAll('.skill-orbit')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lastFrame = performance.now();
+    let elapsed = 0;
+    function revolve(now) {
+      const delta = Math.min(now - lastFrame, 80);
+      lastFrame = now;
+      if (!reducedMotion) elapsed += delta;
+      paths.forEach(path => {
+        const label = path.querySelector('.skill-label');
+        const angle = elapsed / 1000 / Number.parseFloat(getComputedStyle(path).getPropertyValue('--speed')) * Math.PI * 2;
+        const radiusX = path.clientWidth / 2;
+        const radiusY = path.clientHeight / 2;
+        label.style.left = (50 + Math.cos(angle) * radiusX / path.clientWidth * 100) + '%';
+        label.style.top = (50 + Math.sin(angle) * radiusY / path.clientHeight * 100) + '%';
+      });
+      requestAnimationFrame(revolve);
+    }
+    requestAnimationFrame(revolve);
     skillMap.addEventListener('pointermove', event => {
       const bounds = skillMap.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - .5;
