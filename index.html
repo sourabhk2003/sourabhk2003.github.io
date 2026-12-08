@@ -66,10 +66,80 @@
     .intro { max-width: 36rem; color: var(--muted); font: italic clamp(1.2rem, 2.5vw, 1.75rem)/1.45 Georgia, serif; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
     .hero-action { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .65rem .9rem; border: 1px solid var(--accent); border-radius: .45rem; background: var(--paper); color: var(--accent); }
+    .resume-button { background: #f5c542; border-color: #c89412; color: #18263b; }
     .section { padding-block: clamp(3.5rem, 9vw, 7.5rem); }
     .section + .section { border-top: 1px solid var(--line); }
     h2 { font: 500 clamp(2.8rem, 8vw, 6rem)/.98 Georgia, serif; letter-spacing: -.055em; margin-bottom: 1.5rem; }
     .statement { max-width: 52rem; font: clamp(1.55rem, 4vw, 3.1rem)/1.22 Georgia, serif; }
+    .about {
+      background: radial-gradient(ellipse at 88% 54%, #213f61, transparent 52%), var(--paper);
+    }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(16rem, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+    .skill-map {
+      position: relative;
+      min-height: 18rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: radial-gradient(circle at 50% 50%, #26486d, var(--surface) 70%);
+      isolation: isolate;
+    }
+    .skill-map::before {
+      position: absolute;
+      inset: 15%;
+      border: 1px solid #93c5ff33;
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 2.5rem #93c5ff0d, 0 0 0 5rem #93c5ff08;
+    }
+    .skill-map::after {
+      position: absolute;
+      left: var(--mx, 50%);
+      top: var(--my, 50%);
+      width: 7rem;
+      height: 7rem;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #93c5ff38;
+      filter: blur(1.5rem);
+      pointer-events: none;
+      content: "";
+      transition: left .12s ease-out, top .12s ease-out;
+      z-index: -1;
+    }
+    .skill-node {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      padding: .45rem .6rem;
+      border: 1px solid #93c5ff77;
+      border-radius: 999px;
+      background: #152a44dd;
+      color: #e5f1ff;
+      font: 700 .7rem/1 var(--mono);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .skill-node:hover, .skill-node:focus-visible {
+      transform: translate(-50%, -50%) scale(1.12);
+      background: var(--accent);
+    }
+    .contact {
+      --signal: #93c5ff52;
+      background:
+        radial-gradient(circle at 79% 38%, var(--signal) 0 3px, transparent 4px),
+        radial-gradient(circle at 90% 66%, var(--signal) 0 4px, transparent 5px),
+        radial-gradient(circle at 69% 73%, var(--signal) 0 2px, transparent 3px),
+        repeating-radial-gradient(circle at 82% 51%, transparent 0 35px, #93c5ff1d 36px 37px, transparent 38px 48px),
+        radial-gradient(ellipse at 82% 50%, #24466b, transparent 45%),
+        var(--surface);
+    }
+    .contact:has(a:is(:hover, :focus-visible)) { --signal: #93c5ff; }
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); }
     .card { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; min-width: 0; padding: .8rem .8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; }
     .project-art { display: block; width: 100%; height: auto; margin-bottom: .5rem; background: var(--surface); border-radius: .45rem; }
@@ -104,6 +174,7 @@
     @media (max-width: 40rem) {
       .wrap { width: calc(100% - 2rem); }
       .details, .projects { grid-template-columns: minmax(0, 1fr); }
+      .about-layout { grid-template-columns: minmax(0, 1fr); }
       .hero {
         min-height: auto;
         background-image:
@@ -136,15 +207,27 @@
         <div class="hero-bottom">
           <p class="intro">I build with Python and SQL, from computer vision experiments to tools that make sensor data easier to read.</p>
           <div class="hero-actions">
+            <a class="hero-action resume-button" href="sourabh-kushwah-resume.pdf">View résumé (PDF)</a>
             <a class="hero-action" href="#projects">Explore projects ↓</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
-      <p class="statement">I studied Information Technology with a focus on <em>AI and Robotics</em>. I’m now exploring machine learning and generative AI through hands-on projects.</p>
+    <section class="section about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p class="statement">I studied Information Technology with a focus on <em>AI and Robotics</em>. I’m now exploring machine learning and generative AI through hands-on projects.</p>
+        </div>
+        <div class="skill-map" id="skill-map" aria-label="Interactive skill map. Move your cursor over a skill.">
+          <span class="skill-node" style="--x: 28%; --y: 32%;" tabindex="0">PYTHON</span>
+          <span class="skill-node" style="--x: 65%; --y: 24%;" tabindex="0">SQL</span>
+          <span class="skill-node" style="--x: 76%; --y: 61%;" tabindex="0">AI</span>
+          <span class="skill-node" style="--x: 38%; --y: 76%;" tabindex="0">VISION</span>
+          <span class="skill-node" style="--x: 50%; --y: 48%;" tabindex="0">DATA</span>
+        </div>
+      </div>
     </section>
 
     <section class="section wrap" id="projects" aria-labelledby="projects-title">
@@ -205,7 +288,6 @@
       <div class="wrap">
         <h2 id="contact-title">Get in touch</h2>
         <p>Reach out to talk about data analytics, applied AI, or one of the projects above.</p>
-        <p class="contact-email"><a href="mailto:sourabh.kushwah.06.08@gmail.com">sourabh.kushwah.06.08@gmail.com</a></p>
         <div class="actions">
           <a class="social-button social-linkedin" href="https://www.linkedin.com/in/sourabh-kushwah/">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -240,5 +322,17 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+  <script>
+    const skillMap = document.querySelector('#skill-map');
+    skillMap.addEventListener('pointermove', event => {
+      const bounds = skillMap.getBoundingClientRect();
+      skillMap.style.setProperty('--mx', ((event.clientX - bounds.left) / bounds.width * 100) + '%');
+      skillMap.style.setProperty('--my', ((event.clientY - bounds.top) / bounds.height * 100) + '%');
+    });
+    skillMap.addEventListener('pointerleave', () => {
+      skillMap.style.setProperty('--mx', '50%');
+      skillMap.style.setProperty('--my', '50%');
+    });
+  </script>
 </body>
 </html>
