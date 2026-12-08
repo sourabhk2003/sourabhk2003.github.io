@@ -115,7 +115,7 @@
       inset: 50% auto auto 50%;
       width: var(--orbit);
       height: calc(var(--orbit) * .52);
-      transform: translate(-50%, -50%) rotate(var(--tilt));
+      transform: translate(-50%, -50%);
       border: 1px solid #93c5ff77;
       border-radius: 50%;
       animation: orbit-spin var(--speed) linear infinite;
@@ -136,7 +136,10 @@
       transition: background .18s ease, color .18s ease;
     }
     .electron:hover, .electron:focus-visible { background: var(--accent); color: var(--paper); }
-    @keyframes orbit-spin { to { transform: translate(-50%, -50%) rotate(calc(var(--tilt) + 360deg)); } }
+    @keyframes orbit-spin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
     @media (prefers-reduced-motion: reduce) { .orbit { animation-play-state: paused; } }
     .contact {
       --signal: #93c5ff52;
